@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "drivenow-temp",
-    "slug": "drivenow-temp",
+    "name": "DriveNow",
+    "slug": "drivenow",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,6 +10,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.drivenow.customer",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -22,6 +24,12 @@
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f258a050-cbc1-4579-a89c-97112b39d95f"
+      }
+    },
+    "owner": "drivenow-customer-app"
   }
 }
