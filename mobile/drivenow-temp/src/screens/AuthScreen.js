@@ -27,7 +27,7 @@ const COLORS = {
   primary: "#182B49",
   secondary: "#345B86",
   accent: "#E8A23A",
-  background: "#F5F7FA",
+  background: "#FFFFFF",
   white: "#FFFFFF",
   text: "#18212F",
   muted: "#8994A5",
