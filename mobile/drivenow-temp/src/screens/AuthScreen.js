@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 
 import {
   View,
@@ -27,7 +28,7 @@ const COLORS = {
   primary: "#182B49",
   secondary: "#345B86",
   accent: "#E8A23A",
-  background: "#F5F7FA",
+  background: "#E9EDF5",
   white: "#FFFFFF",
   text: "#18212F",
   muted: "#8994A5",
@@ -35,6 +36,8 @@ const COLORS = {
   red: "#C83E4D",
   green: "#21865A",
 };
+
+// INPUT FIELD
 
 function InputField({
   label,
@@ -87,6 +90,8 @@ function InputField({
   );
 }
 
+// AUTH SCREEN
+
 export default function AuthScreen({
   mode,
   onModeChange,
@@ -94,6 +99,26 @@ export default function AuthScreen({
   onLoginSuccess,
 }) {
   const isRegister = mode === "register";
+
+  // WEB BACKGROUND
+
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.documentElement.style.backgroundColor = "#E9EDF5";
+      document.body.style.backgroundColor = "#E9EDF5";
+      document.body.style.margin = "0";
+      document.body.style.padding = "0";
+
+      const root = document.getElementById("root");
+
+      if (root) {
+        root.style.backgroundColor = "#E9EDF5";
+        root.style.minHeight = "100vh";
+      }
+    }
+  }, []);
+
+  // FORM VALUES
 
   const [values, setValues] = useState({
     full_name: "",
@@ -111,6 +136,8 @@ export default function AuthScreen({
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
+  // UPDATE INPUT
+
   function updateField(field, value) {
     setValues((previous) => ({
       ...previous,
@@ -125,6 +152,8 @@ export default function AuthScreen({
     setServerError("");
     setSuccessMessage("");
   }
+
+  // LOGIN / REGISTER SUBMIT
 
   async function handleSubmit() {
     const cleaned = {
@@ -165,7 +194,6 @@ export default function AuthScreen({
         setSuccessMessage(
           "Account created successfully. Please log in."
         );
-
       } else {
         const result = await loginUser({
           email: cleaned.email,
@@ -174,7 +202,6 @@ export default function AuthScreen({
 
         await onLoginSuccess(result);
       }
-
     } catch (error) {
       setErrors((previous) => ({
         ...previous,
@@ -182,11 +209,12 @@ export default function AuthScreen({
       }));
 
       setServerError(error.message);
-
     } finally {
       setLoading(false);
     }
   }
+
+  // SWITCH LOGIN / REGISTER
 
   function switchMode(nextMode) {
     setErrors({});
@@ -204,12 +232,13 @@ export default function AuthScreen({
       />
 
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={styles.authPanel}
         behavior={
           Platform.OS === "ios" ? "padding" : undefined
         }
       >
         <ScrollView
+          style={styles.scrollView}
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -272,7 +301,7 @@ export default function AuthScreen({
                 : "Enter your registered email and password."}
             </Text>
 
-            {/* SUCCESS */}
+            {/* SUCCESS MESSAGE */}
 
             {successMessage ? (
               <View style={styles.successBox}>
@@ -403,7 +432,7 @@ export default function AuthScreen({
               </>
             )}
 
-            {/* SUBMIT */}
+            {/* SUBMIT BUTTON */}
 
             <Pressable
               style={[
@@ -448,8 +477,9 @@ export default function AuthScreen({
                 </Text>
               </Pressable>
             </View>
-
           </View>
+
+          {/* FOOTER */}
 
           <Text style={styles.footer}>
             SECURE ACCOUNT ACCESS · DRIVENOW
@@ -461,21 +491,58 @@ export default function AuthScreen({
   );
 }
 
+// STYLES
+
 const styles = StyleSheet.create({
+
+  // OUTER BACKGROUND
+
   page: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    width: "100%",
+    backgroundColor: "#E9EDF5",
+    alignItems: "center",
+  },
+
+  // FULL WHITE PANEL WITH BORDER AND SHADOW
+
+  authPanel: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 580,
+    alignSelf: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#D5DCE8",
+
+    shadowColor: "#182B49",
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    shadowOpacity: 0.14,
+    shadowRadius: 18,
+    elevation: 7,
+  },
+
+  // SCROLL VIEW
+
+  scrollView: {
+    flex: 1,
+    width: "100%",
+    backgroundColor: "#FFFFFF",
   },
 
   scroll: {
     flexGrow: 1,
     width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
     paddingHorizontal: 24,
     paddingTop: 30,
     paddingBottom: 35,
+    backgroundColor: "#FFFFFF",
   },
+
+  // BRAND
 
   brandRow: {
     flexDirection: "row",
@@ -512,6 +579,8 @@ const styles = StyleSheet.create({
     letterSpacing: 1.3,
     marginTop: 3,
   },
+
+  // HERO
 
   hero: {
     marginBottom: 25,
@@ -557,13 +626,23 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
 
+  // FORM CARD
+
   card: {
-    backgroundColor: COLORS.white,
+    backgroundColor: "#FFFFFF",
     borderRadius: 21,
     padding: 21,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    elevation: 3,
+    borderColor: "#DCE2EC",
+
+    shadowColor: "#182B49",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4,
   },
 
   cardTitle: {
@@ -578,6 +657,8 @@ const styles = StyleSheet.create({
     marginTop: 6,
     marginBottom: 23,
   },
+
+  // INPUTS
 
   fieldGroup: {
     marginBottom: 16,
@@ -635,6 +716,8 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
 
+  // SUCCESS MESSAGE
+
   successBox: {
     backgroundColor: "#EFFAF4",
     borderRadius: 10,
@@ -649,6 +732,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 
+  // ERROR MESSAGE
+
   errorBox: {
     backgroundColor: "#FFF2F2",
     borderRadius: 10,
@@ -661,6 +746,8 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 17,
   },
+
+  // SUBMIT BUTTON
 
   submitButton: {
     minHeight: 54,
@@ -682,6 +769,8 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
 
+  // SWITCH LOGIN / REGISTER
+
   switchRow: {
     flexDirection: "row",
     justifyContent: "center",
@@ -701,6 +790,8 @@ const styles = StyleSheet.create({
     fontWeight: "900",
   },
 
+  // FOOTER
+
   footer: {
     color: "#A3ACB9",
     fontSize: 8,
@@ -709,4 +800,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 25,
   },
+
 });
