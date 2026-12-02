@@ -464,7 +464,7 @@ export default function AuthScreen({
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: #FFFFFF,
+    backgroundColor: COLORS.background,
   },
 
   scroll: {
